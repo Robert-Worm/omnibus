@@ -63,11 +63,25 @@ Bij `--out` verpakt het hulpmiddel de kaders ook opnieuw voor de browser ([B-095
 
 Het hulpmiddel weigert als een correctie niet op de huidige tekst past, als de review bij een andere versie van het verzoek hoort of als een correctie niet is aanvaard. Het rekent per gewijzigd toetspunt de beoordeelde overgang uit. De nieuwe map krijgt `catalogue.sqlite`, `local-build.json` en `revision-receipt.json`.
 
+## Opschonen
+
+Elke correctie zet een nieuwe publicatie naast de oude. Zonder opschonen groeit de database en staan er oude versies van dezelfde tekst in. Maak daarom vóór een release een opgeschoonde kopie ([B-104](besluiten.md#b-104)):
+
+```bash
+npm run content:prune -- --settings <map>/local-build.json --check
+npm run content:prune -- --settings <map>/local-build.json --out <nieuwe map>
+```
+
+De nieuwe map bevat alleen de publicatie uit de instellingen en de leveringen die zij gebruikt, plus `prune-receipt.json`. Bewaar de invoerdatabase als back-up; daarin staat de historie.
+
+Het rapport telt ook per bronpakket het verschil tussen de importlaag en de publicatie. Bij de DORA-kaders en NOREA DORA in Control is dat verschil groot, omdat de toetspunten na de import zijn herschreven. De publicatie is daar leidend: beoordeel en corrigeer wat het scherm toont, niet de importlaag.
+
 ## Samengevat
 
 - Een losse tekst in de publicatie: `content:correct` met een correctiebestand.
 - Een eigen tekst in een bronpakket: `content:revise` met een correctieverzoek en een onafhankelijke review.
-- Beide maken een nieuwe database; de invoer blijft zoals ze was. Bronpassages veranderen nooit.
+- Vóór een release: `content:prune` voor één publicatie in de database.
+- Alle drie maken een nieuwe database; de invoer blijft zoals ze was. Bronpassages veranderen nooit.
 
 ## Volgende stap
 
