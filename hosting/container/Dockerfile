@@ -15,7 +15,7 @@
 
 # Official multi-platform index verified 2026-10-24; keep both stages identical.
 # Verification and recovery: docs/beheer/storingen-en-herstel.md
-FROM node:24.21.0-bookworm-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20 AS bouw
+FROM node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS bouw
 WORKDIR /bron
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
@@ -30,7 +30,7 @@ RUN node scripts/fetch-release-database.mjs --url "$DATABASE_URL" --sha256 "$DAT
  && OMNIBUS_CODE_REVISION="${OMNIBUS_CODE_REVISION:-$SLIPLANE_COMMIT_HASH}" npm run build:runtime -- --settings /database/local-build.json \
  && npm run package:runtime -- --web-root runtime-build --database /database/catalogue.sqlite --out /pakket
 
-FROM node:24.21.0-bookworm-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20
+FROM node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
 ENV NODE_ENV=production
 # Standaard voor gebruik op je eigen computer; een host zet hier het openbare https-adres.
 # Een andere poort lokaal (-p 3000:8080)? Geef dan PUBLIC_ORIGIN=http://localhost:3000 mee.
