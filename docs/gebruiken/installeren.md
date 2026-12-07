@@ -27,7 +27,7 @@ Applicatieversie [0.1.0](https://github.com/Robert-Worm/omnibus/releases/tag/v0.
 
 Open de [proefversie online](https://omnibus.rijksmap.nl). Je hoeft niets te installeren. Je werk blijft in je eigen browser; de server bewaart niets van je onderzoek. Gebruik **Bewaar project** om het mee te nemen.
 
-De proefversie draait de nieuwste code met de [database van 12 november 2026](https://github.com/Robert-Worm/omnibus/releases/tag/database-2026-11-12-b). Werk je met vertrouwelijke stukken? Lees dan eerst [wat lokaal blijft](lokale-privacy.md).
+De proefversie draait de nieuwste code met de [database van 29 november 2026](https://github.com/Robert-Worm/omnibus/releases/tag/database-2026-11-29). Werk je met vertrouwelijke stukken? Lees dan eerst [wat lokaal blijft](lokale-privacy.md).
 
 **Gelukt als:** je het startscherm van Omnibus ziet. Laadt de pagina niet? Probeer het over een paar minuten opnieuw, of [vraag om hulp](https://github.com/Robert-Worm/omnibus/discussions/new?category=hulp).
 
@@ -134,7 +134,7 @@ Dit duurt een paar minuten. npm haalt de bibliotheken op die Omnibus gebruikt.
 npm run database:ophalen
 ```
 
-De opdracht haalt de database op die bij deze versie van de code hoort (ongeveer 20 MB; uitgepakt ongeveer 160 MB). Het is dezelfde versie als bij Docker en bij één opdracht; hij staat vast in `scripts/database-release.mjs`. De opdracht controleert het controlegetal van de zip en van elk bestand erin, en zet de database pas daarna in `local-data/runtime/`. Staat daar al een database, dan blijft die staan; de opdracht overschrijft niets.
+De opdracht haalt de database op die bij deze versie van de code hoort (ongeveer 55 MB; uitgepakt ongeveer 475 MB). Het is dezelfde versie als bij Docker en bij één opdracht; hij staat vast in `scripts/database-release.mjs`. De opdracht controleert het controlegetal van de zip en van elk bestand erin, en zet de database pas daarna in `local-data/runtime/`. Staat daar al een database, dan blijft die staan; de opdracht overschrijft niets.
 
 Daar staan dan:
 

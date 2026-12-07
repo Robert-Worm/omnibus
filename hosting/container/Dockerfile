@@ -20,8 +20,8 @@ WORKDIR /bron
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY . .
-ARG DATABASE_URL=https://github.com/Robert-Worm/omnibus/releases/download/database-2026-11-12-b/omnibus-database-2026-11-12-b.zip
-ARG DATABASE_SHA256=182771034f6936b61bc0d5b60a683ea36e4424c09f7746c414ec02f5632f0f5e
+ARG DATABASE_URL=https://github.com/Robert-Worm/omnibus/releases/download/database-2026-11-29/omnibus-database-2026-11-29.zip
+ARG DATABASE_SHA256=b9d2d03e788350d6eb007b73b04226b0181ee71cc8bfad6955dbd39032c0e1c3
 ARG OMNIBUS_CODE_REVISION
 # Sliplane supplies this public build identifier; never use a runtime override.
 ARG SLIPLANE_COMMIT_HASH
